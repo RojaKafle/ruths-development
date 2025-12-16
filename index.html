@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iServe – Home</title>
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    body {
+      background: #faf7ff;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    /* NAVBAR (aligned with global styles) */
+    .navbar {
+      width: 100%;
+      padding: 15px 30px;
+      background: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #eee;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      flex: 1;
+    }
+
+    .logo img {
+      height: 52px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 24px;
+      margin: 0;
+      padding: 0;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #4a2567;
+      font-size: 15px;
+      font-weight: normal;
+    }
+
+    .nav-links a:hover {
+      color: #8a4dbf;
+    }
+
+    .menu-space {
+      flex: 1;
+    }
+
+    /* SECTION BOXES */
+    .section-box {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto 24px auto;
+      background: #e9dffc;
+      padding: 80px 32px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: bold;
+      color: #4d2c7f;
+      margin-bottom: 10px;
+    }
+
+    .section-desc {
+      font-size: 16px;
+      margin: 10px 0 20px;
+      color: #444;
+      line-height: 1.5;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #c8b3f6;
+      color: #361b5a;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    /* VISUAL HERO / IMAGE BOXES */
+    .hero-box {
+      background: linear-gradient(135deg, rgba(106,59,189,0.6), rgba(106,59,189,0.28)),
+        url('https://ruthswayconsulting.com/wp-content/uploads/2021/01/117788557_m-min.jpg') center/cover no-repeat;
+      color: #ffffff;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 360px;
+    }
+
+    .hero-box .section-title,
+    .hero-box .section-desc {
+      color: #ffffff;
+    }
+
+    .image-box {
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      overflow: hidden;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 360px;
+    }
+
+    .image-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(106,59,189,0.45), rgba(106,59,189,0.25));
+    }
+
+    .image-box > * {
+      position: relative;
+    }
+
+    .image-box .section-title,
+    .image-box .section-desc {
+      color: #ffffff;
+    }
+
+    .image-box .btn {
+      background: #c8b3f6;
+      color: #361b5a;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="https://ruthswayconsulting.com/wp-content/uploads/2020/04/Ruths-Way_Primary-Logo.png" alt="Ruth's Way">
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="rwc.html">RWC</a></li>
+      <li><a href="rwi.html">RWI</a></li>
+      <li><a href="signin.html">Sign in</a></li>
+    </ul>
+    <div class="menu-space"></div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <div class="section-box hero-box">
+    <div class="section-title">Supporting Girls Toward Their Most Successful Futures</div>
+    <p class="section-desc">
+      Supporting girls ages 10–17 and helping them succeed.
+    </p>
+    <a href="psq.html?service=rwc" class="btn">Enroll Now</a>
+  </div>
+
+  <!-- RWC SECTION -->
+  <div class="section-box image-box" id="rwc" style="background-image: url('https://ruthswayconsulting.com/wp-content/uploads/2021/01/126490146_m-min-1536x1024.jpg');">
+    <div class="section-title">RWC (Achievement Consultation)</div>
+    <p class="section-desc">
+      Personalized one-on-one guidance for your daughter and family.
+    </p>
+    <a href="psq.html?service=rwc" class="btn">Enroll Now</a>
+  </div>
+
+  <!-- RWI SECTION -->
+  <div class="section-box image-box" id="rwi" style="background-image: url('https://ruthswayconsulting.com/wp-content/uploads/2021/01/130776317_m-min-1536x1024.jpg');">
+    <div class="section-title">RWI (Fabulous Forums)</div>
+    <p class="section-desc">
+      School-based mentorship for girls ages 10–17 focused on life-long development.
+    </p>
+    <a href="psq.html?service=rwi" class="btn">Enroll Now</a>
+  </div>
+
+</body>
+
+</html>

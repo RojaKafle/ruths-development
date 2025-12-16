@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preliminary Screening Questionnaire – iServe</title>
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .form-card {
+      max-width: 750px;
+      margin: auto;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 90px;
+      resize: vertical;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-family: inherit;
+    }
+
+    input[type="text"], input[type="date"] {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      background: #6a3bbd;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      width: 100%;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <img src="https://ruthswayconsulting.com/wp-content/uploads/2020/04/Ruths-Way_Primary-Logo.png" alt="Ruth's Way">
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="rwc.html">RWC</a></li>
+      <li><a href="rwi.html">RWI</a></li>
+      <li><a href="signin.html">Sign in</a></li>
+    </ul>
+    <div class="menu-space"></div>
+  </nav>
+
+  <main class="form-wrapper">
+    <div class="form-card">
+      <h1 class="form-title">Preliminary Screening Questionnaire</h1>
+      <p class="form-subtitle">
+        Please complete this form so we can properly gauge areas of focus for services.
+      </p>
+
+      <form id="psqForm">
+
+        <h2 class="step-heading">Parent & Child Information</h2>
+
+        <label>Your daughter’s full name</label>
+        <input type="text" id="childName" required>
+
+        <label>Your full name and relationship</label>
+        <input type="text" id="parentInfo" required>
+
+        <h2 class="step-heading">Screening Questions</h2>
+
+        <label>1) What is the main reason why you would like Ruth’s Way to work with your daughter?</label>
+        <textarea id="q1"></textarea>
+
+        <label>2) What is the approximate date that you began having these issues with your daughter?</label>
+        <textarea id="q2"></textarea>
+
+        <label>3) What services have you tried up to this point to address these issues?
+          <br>Please name all organizations, full names of service providers, and specify dates and services.
+        </label>
+        <textarea id="q3"></textarea>
+
+        <label>4) Were any of these services helpful? Explain why or why not.</label>
+        <textarea id="q4"></textarea>
+
+        <label>5) What is your budget/financial capacity for services? Please provide a range.</label>
+        <textarea id="q5"></textarea>
+
+        <button class="btn" type="submit">Submit Preliminary Questionnaire</button>
+
+      </form>
+    </div>
+  </main>
+
+  <!-- FIREBASE SCRIPT -->
+  <script type="module">
+    import { db } from "./firebase.js";
+    import { collection, addDoc } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+
+    const form = document.getElementById("psqForm");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      // determine service clicked (rwc or rwi)
+      const service = new URLSearchParams(window.location.search).get("service");
+
+      const data = {
+        childName: childName.value,
+        parentInfo: parentInfo.value,
+        q1: q1.value,
+        q2: q2.value,
+        q3: q3.value,
+        q4: q4.value,
+        q5: q5.value,
+        serviceSelected: service,
+        submittedAt: new Date(),
+      };
+
+      await addDoc(collection(db, "psq_responses"), data);
+
+      alert("Preliminary Screening Questionnaire submitted!");
+
+      // redirect based on clicked service
+      if (service === "rwc") {
+        window.location.href = "rwc-enroll.html";
+      } else if (service === "rwi") {
+        window.location.href = "rwi-enroll.html";
+      } else {
+        window.location.href = "index.html";
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ruth's Way – RWI</title>
+  <link href="images/favicon.png" rel="icon" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    :root{
+      --purple: #5e2ca5;
+      --accent: var(--purple);
+      --yellow: #d7af2b;
+      --bg: #ffffff;
+      --card:#ffffff;
+      --text:#1a202c;
+      --muted:#4a5568;
+      --max-width:1100px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    .site{
+      max-width:var(--max-width);
+      margin:0 auto;
+      padding:28px;
+    }
+    .site-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:18px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .brand a{
+      display:inline-block;
+      width:84px;
+      height:84px;
+      overflow:hidden;
+      border-radius:8px;
+      box-shadow:0 2px 8px rgba(10,10,10,0.06);
+    }
+    .brand a img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+    .site-title{
+      display:flex;
+      flex-direction:column;
+      line-height:1;
+    }
+    .site-title h1{font-size:18px;margin:0;}
+    .site-title p{font-size:13px;color:var(--muted);margin:0;}
+    .hero{
+      position:relative;
+      width:100vw;
+      margin-left:calc(50% - 50vw);
+      margin-right:calc(50% - 50vw);
+      border-radius:0;
+      overflow:hidden;
+      background:linear-gradient(160deg, rgba(94,44,165,0.78), rgba(255,213,79,0.12));
+      color:#fff;
+      margin-bottom:20px;
+      min-height:340px;
+      display:flex;
+      align-items:center;
+    }
+    .hero img{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      object-position:50% 35%;
+      opacity:0.35;
+      filter:grayscale(10%) contrast(90%);
+    }
+    .hero .hero-inner{
+      position:relative;
+      z-index:2;
+      max-width:var(--max-width);
+      margin:0 auto;
+      width:100%;
+      box-sizing:border-box;
+      padding:56px 28px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+    }
+    .hero h2{margin:0 0 12px 0;font-size:44px;line-height:1.05;}
+    .hero p{margin:0;color:rgba(255,255,255,0.95);max-width:70ch;font-size:18px;}
+    @media (max-width:720px){
+      .hero{min-height:260px}
+      .hero .hero-inner{padding:28px 18px}
+      .hero h2{font-size:28px}
+      .hero p{font-size:15px}
+    }
+    .content{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:18px;
+      margin-top:6px;
+    }
+    @media(min-width:880px){
+      .content{
+        grid-template-columns: 1fr 360px;
+        align-items:start;
+      }
+    }
+    .card{
+      background:var(--card);
+      padding:20px;
+      border-radius:10px;
+      box-shadow:0 6px 20px rgba(10,10,10,0.06);
+    }
+    .about{
+      line-height:1.6;
+      color:var(--muted);
+      min-height:220px;
+    }
+    .gallery{
+      display:grid;
+      gap:12px;
+    }
+    .gallery img{
+      width:100%;
+      height:160px;
+      object-fit:cover;
+      border-radius:8px;
+      display:block;
+    }
+    footer{
+      margin-top:26px;
+      text-align:center;
+      color:var(--muted);
+      font-size:13px;
+    }
+    a.primary{
+      color:var(--accent);
+      text-decoration:none;
+      font-weight:600;
+    }
+    .card h3{
+      color:var(--purple);
+      font-size:36px;
+      margin-top:0;
+    }
+    .card h4{
+      color:var(--purple);
+      font-size:18px;
+      margin-top:0;
+    }
+    #leadership-heading{
+      font-size:24px;
+      font-weight:700;
+      margin-bottom:10px;
+      color:var(--purple);
+    }
+    #contact-heading{
+      font-size:20px;
+      font-weight:700;
+      color:var(--purple);
+      margin-top:18px;
+      margin-bottom:8px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <img src="https://ruthswayconsulting.com/wp-content/uploads/2020/04/Ruths-Way_Primary-Logo.png" alt="Ruth's Way">
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="rwc.html">RWC</a></li>
+      <li><a href="rwi.html">RWI</a></li>
+      <li><a href="signin.html">Sign in</a></li>
+    </ul>
+    <div class="menu-space"></div>
+  </nav>
+
+  <div class="site">
+    <section class="hero" role="banner" aria-label="About hero">
+      <img src="https://ruthswayconsulting.com/wp-content/uploads/2021/01/130776317_m-min-1536x1024.jpg" alt="" aria-hidden="true" />
+      <div class="hero-inner">
+        <h2>RWI – About Ruth's Way Inc</h2>
+      </div>
+    </section>
+
+    <main class="content" role="main">
+      <article class="card">
+        <h3 style="margin-top:0">Our Founder's Phenomenal Journey and Testimony:</h3>
+        <div class="about" id="about-content">
+          <p>
+            Born a native of Homewood, Pittsburgh, PA, Minister Isis L. Chatman had a rocky road as an adolescent female, which took her down quite an exhausting path.
+            Her earliest memories of her childhood included an alcohol-addicted mother, a drug-addicted father (outside of his consistent incarceration), having a grandfather who sexually assaulted her, and being the focus of her peers’ creative bullying regimes.
+            These were the very memories that caused her to want to take her own life at the tender age of 14.
+            As she continued to mature, so did her life journey of trials and tribulations.
+            She lost both her father and uncle to drug overdoses before she even reached high school age.
+            As a young adult, she endured several mentally and physically abusive relationships, one which nearly took her life.
+            Her last battle with abuse, included her significant other raping her and then burning down her entire house…….. leaving her with nearly nothing….but heartache and brokenness.
+            She also endured the trials and tribulations of being a young single mother, left to raise her son all on her own.
+            Yet, no one, not even she, could seem to figure out why she was filled with so much anger, so much rage.
+            Why did she turn to “street life”, cling to unhealthy relationships, harness so much hostility?
+            Because her SPIRIT had been tragically murdered! How could she possibly be resuscitated?
+            Well, by His phenomenal grace, through the elements of Family, Friendship, and Faithfulness, she has, in fact, blossomed into the virtuous woman that she is today!
+            She continues to exemplify an extraordinary example of tenacity; showing female youth that despite their past or current situation, they CAN achieve successful futures!
+          </p>
+          <p>
+            Today, Isis lives her life as a devout Christian woman, maintains her spiritual leadership as an ordained minister within her home church, selflessly serves her community, has earned her Bachelor of Arts Degree in Sociology from the University of Pittsburgh, her Strength-Based Family Worker (SFW) Credential from Temple University, Certificate of Completion in Lay Counseling from Petra International Ministries, Certificate of Completion in Specialized Case Management and Job Development from InspiriTec, and has been working in the Social Services Industry as a Case-Manager for over 20 years.
+            Isis is currently happily married to her magnificent husband and the proud mother of their exceptional son who is successfully attending college.
+            She was nominated and appeared in the 2015 inaugural edition of Who’s Who In Black Pittsburgh, selected as one of the National Association of Women Business Owners (NAWBO) 40 Pittsburgh Women Business Owners Wise Women, and on October 14, 2015, appeared as a guest on the Lynn Hayes Freeland Show.
+            Isis continues to exemplify an extraordinary example of tenacity, showing our adolescent girls that despite their past or current situation, they CAN achieve successful futures!
+          </p>
+          <p>
+            Isis has provided services for youth and families through her personal ministry and professional employment as a Case Manager for over 20 years.
+            She believes her purpose in life is to help young girls who have also had challenging life circumstances, by empowering them and teaching them how to properly deal with life’s milestones, so that they too can achieve their most successful future possible!
+            As a result, in 2005, she launched Ruth’s Way, Inc., an Achievement Consulting Agency for Adolescent Girls ages 10-17, focusing in the areas of Family Development, Care Coordination, Life Skills, Life Coaching, Job Development, Job Readiness/Employment Soft Skills, Mentoring and Counseling.
+          </p>
+        </div>
+      </article>
+
+      <aside class="card" aria-label="Extra Info">
+        <div style="margin-top:14px;">
+          <h4 id="leadership-heading" style="margin-top:0">Ruth's Way</h4>
+          <p style="margin:0;color:var(--muted)">Founded in 2005, Ruth’s Way, Inc. provide services to female youth ages 10-17. With over 20 years of Social Services experience, we form a phenomenal team of Behavioral Health Professionals!.</p>
+        </div>
+
+        <div style="margin-top:6px;">
+          <h4 id="contact-heading">Contact</h4>
+          <p style="margin:0 0 10px 0;color:var(--muted)">Questions or to get involved, reach us:</p>
+          <p style="margin:6px 0;"><strong>Email:</strong> <a href="mailto:info@ruthswayconsulting.com" class="primary">info@ruthswayconsulting.com</a></p>
+          <p style="margin:6px 0;"><strong>Phone:</strong> <a href="tel:+14125731375" class="primary">(412) 573-1375</a></p>
+          <p style="margin:6px 0;"><strong>Address:</strong> Ruth's Way, Inc. 509 Long Rd., suite #2, Penn Hills, Pennsylvania 15235</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <p>© <span id="year"></span> Ruth's Way — All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iServe – RWC Referral Form</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <img src="https://ruthswayconsulting.com/wp-content/uploads/2020/04/Ruths-Way_Primary-Logo.png" alt="Ruth's Way">
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="rwc.html">RWC</a></li>
+      <li><a href="rwi.html">RWI</a></li>
+      <li><a href="signin.html">Sign in</a></li>
+    </ul>
+    <div class="menu-space"></div>
+  </nav>
+
+  <main class="form-wrapper">
+    <div class="form-card">
+      <h1 class="form-title">RWC Referral Form</h1>
+      <p class="form-subtitle">Referral for Achievement Consultation Services</p>
+
+      <form id="rwcForm">
+
+        <!-- SECTION 1: REFERRER INFO -->
+        <h2 class="step-heading">Referrer Information</h2>
+
+        <div class="form-group">
+          <label>Date of Referral</label>
+          <input type="date" id="referralDate" required>
+        </div>
+
+        <div class="form-group">
+          <label>Organization/Company Name</label>
+          <input type="text" id="orgName">
+        </div>
+
+        <div class="form-group">
+          <label>Address (number, city, state, zip)</label>
+          <input type="text" id="referrerAddress">
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Referrer’s Name</label>
+            <input type="text" id="referrerName">
+          </div>
+
+          <div class="form-group">
+            <label>Position/Title/Relationship to Child</label>
+            <input type="text" id="referrerPosition">
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Referrer Phone</label>
+            <input type="tel" id="referrerPhone">
+          </div>
+
+          <div class="form-group">
+            <label>Referrer Email</label>
+            <input type="email" id="referrerEmail">
+          </div>
+        </div>
+
+        <!-- SECTION 2: CHILD INFO -->
+        <h2 class="step-heading">Participant (Child) Information</h2>
+
+        <div class="form-group">
+          <label>Child’s Full Name</label>
+          <input type="text" id="childName" required>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>School Attending</label>
+            <input type="text" id="schoolAttending">
+          </div>
+
+          <div class="form-group">
+            <label>Current Grade</label>
+            <input type="text" id="currentGrade">
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Date of Birth</label>
+            <input type="date" id="dob">
+          </div>
+
+          <div class="form-group">
+            <label>Age</label>
+            <input type="number" id="age">
+          </div>
+        </div>
+
+        <!-- Parent/Guardian Info -->
+        <h3 class="step-heading">Parent/Guardian Information</h3>
+
+        <div class="form-group">
+          <label>Parent/Guardian Name</label>
+          <input type="text" id="parentName">
+        </div>
+
+        <div class="form-group">
+          <label>Relationship to Child</label>
+          <input type="text" id="parentRelationship">
+        </div>
+
+        <div class="form-group">
+          <label>Parent/Guardian Address</label>
+          <input type="text" id="parentAddress">
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Parent Phone</label>
+            <input type="tel" id="parentPhone">
+          </div>
+
+          <div class="form-group">
+            <label>Parent Email</label>
+            <input type="email" id="parentEmail">
+          </div>
+        </div>
+
+        <!-- Insurance -->
+        <h3 class="step-heading">Medical Insurance</h3>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Insurance Type</label>
+            <input type="text" id="insuranceType">
+          </div>
+          <div class="form-group">
+            <label>Insurance ID #</label>
+            <input type="text" id="insuranceId">
+          </div>
+        </div>
+
+        <!-- SECTION 3: REASON FOR REFERRAL -->
+        <h2 class="step-heading">Reason for Referral</h2>
+
+        <div class="checkbox-group">
+          <label><input type="checkbox" value="One-on-one Sessions"> Personalized Achievement One-On-One Sessions</label>
+          <label><input type="checkbox" value="Trauma Support"> Trauma Support</label>
+          <label><input type="checkbox" value="Violence Intervention"> Violence Intervention & Prevention</label>
+          <label><input type="checkbox" value="Behavioral Analysis"> Behavioral Analysis</label>
+          <label><input type="checkbox" value="Parent-Child Conflict"> Parent-Child Conflict Assistance</label>
+          <label><input type="checkbox" value="Mental Health"> Mental Health Wellness & Support</label>
+          <label><input type="checkbox" value="Masterclass"> The Life Skills Masterclass (enter # below)</label>
+        </div>
+
+        <div class="form-group">
+          <label>Masterclass #</label>
+          <input type="text" id="masterclassNumber">
+        </div>
+
+        <div class="checkbox-group">
+          <label><input type="checkbox" value="Mentoring"> Mentoring</label>
+          <label><input type="checkbox" value="Housing"> Housing/Home Ownership</label>
+          <label><input type="checkbox" value="Employment"> Employment</label>
+          <label><input type="checkbox" id="otherCheckbox"> Other (please specify)</label>
+        </div>
+
+        <div class="form-group">
+          <textarea id="otherReason" placeholder="If Other, please describe"></textarea>
+        </div>
+
+        <!-- Narrative Sections -->
+        <h2 class="step-heading">Background Information</h2>
+
+        <div class="form-group">
+          <label>Referral Background / Reason</label>
+          <textarea id="referralBackground" rows="4"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Summary of Client’s Needs & Goals</label>
+          <textarea id="clientNeeds" rows="4"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Services Already Received / Receiving</label>
+          <textarea id="servicesReceived" rows="4"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Special Considerations (e.g., language, disabilities, cultural)</label>
+          <textarea id="specialConsiderations" rows="4"></textarea>
+        </div>
+
+        <!-- Consent -->
+        <h2 class="step-heading">Consent Agreement</h2>
+
+        <div class="form-group">
+          <label>
+            <input type="checkbox" id="consentCheckbox" required>
+            I consent to referral submission and information sharing to Ruth's Way.
+          </label>
+        </div>
+
+        <button class="btn" type="submit">Submit Referral</button>
+
+      </form>
+    </div>
+  </main>
+
+  <!-- FIREBASE SCRIPT -->
+  <script type="module">
+    import { db } from "./firebase.js";
+    import { collection, addDoc } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+
+    const form = document.getElementById("rwcForm");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const reasonChecks = [...document.querySelectorAll('.checkbox-group input[type="checkbox"]:checked')]
+        .map(cb => cb.value);
+
+      const data = {
+        referralDate: referralDate.value,
+        orgName: orgName.value,
+        referrerAddress: referrerAddress.value,
+        referrerName: referrerName.value,
+        referrerPosition: referrerPosition.value,
+        referrerPhone: referrerPhone.value,
+        referrerEmail: referrerEmail.value,
+
+        childName: childName.value,
+        schoolAttending: schoolAttending.value,
+        currentGrade: currentGrade.value,
+        dob: dob.value,
+        age: age.value,
+
+        parentName: parentName.value,
+        parentRelationship: parentRelationship.value,
+        parentAddress: parentAddress.value,
+        parentPhone: parentPhone.value,
+        parentEmail: parentEmail.value,
+
+        insuranceType: insuranceType.value,
+        insuranceId: insuranceId.value,
+
+        reasonsSelected: reasonChecks,
+        masterclassNumber: masterclassNumber.value,
+        otherReason: otherReason.value,
+
+        referralBackground: referralBackground.value,
+        clientNeeds: clientNeeds.value,
+        servicesReceived: servicesReceived.value,
+        specialConsiderations: specialConsiderations.value,
+
+        createdAt: new Date(),
+      };
+
+      await addDoc(collection(db, "rwc_enrollments"), data);
+
+      alert("RWC Referral submitted successfully!");
+      window.location.href = "index.html";
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iServe – RWI Referral Form</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <img src="https://ruthswayconsulting.com/wp-content/uploads/2020/04/Ruths-Way_Primary-Logo.png" alt="Ruth's Way">
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="rwc.html">RWC</a></li>
+      <li><a href="rwi.html">RWI</a></li>
+      <li><a href="signin.html">Sign in</a></li>
+    </ul>
+    <div class="menu-space"></div>
+  </nav>
+
+  <main class="form-wrapper">
+    <div class="form-card">
+      <h1 class="form-title">RWI Referral Form</h1>
+      <p class="form-subtitle">Fabulous Forums – Official Referral</p>
+
+      <form id="rwiForm">
+
+        <!-- SECTION 1: DATE -->
+        <h2 class="step-heading">Referral Date</h2>
+
+        <div class="form-group">
+          <label>Today's Date</label>
+          <input type="date" id="rwiDate" required />
+        </div>
+
+        <!-- SECTION 2: REFERRING DETAILS -->
+        <h2 class="step-heading">Referring Agency or Person (if self-referral)</h2>
+
+        <div class="form-group">
+          <label>Organization/Company Name (if self-referring write N/A)</label>
+          <input type="text" id="rwiOrg" />
+        </div>
+
+        <div class="form-group">
+          <label>Address (number, city, state, zip)</label>
+          <input type="text" id="rwiAddress" />
+        </div>
+
+        <div class="form-group">
+          <label>Referrer’s Name</label>
+          <input type="text" id="rwiReferrerName" />
+        </div>
+
+        <div class="form-group">
+          <label>Referrer’s Position/Title/Relationship to Child</label>
+          <input type="text" id="rwiPosition" />
+        </div>
+
+        <h3 class="step-heading">Referrer’s Contact Information</h3>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="rwiPhone" />
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="rwiEmail" />
+          </div>
+        </div>
+
+        <!-- SECTION 3: CHILD INFO -->
+        <h2 class="step-heading">Child’s Information</h2>
+
+        <div class="form-group">
+          <label>Child’s Full Name</label>
+          <input type="text" id="rwiChildName" required />
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>School Attending</label>
+            <input type="text" id="rwiSchool" />
+          </div>
+          <div class="form-group">
+            <label>Current Grade</label>
+            <input type="text" id="rwiGrade" />
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Date of Birth</label>
+            <input type="date" id="rwiDob" />
+          </div>
+
+          <div class="form-group">
+            <label>Age</label>
+            <input type="number" id="rwiAge" />
+          </div>
+        </div>
+
+        <!-- SECTION 4: FABULOUS FORUMS -->
+        <h2 class="step-heading">Fabulous Forum(s) – Check All That Apply</h2>
+
+        <div class="checkbox-group">
+          <label>
+            <input type="checkbox" value="The Life Skills Just for Girls Forum">
+            The Life Skills Just for Girls Forum
+          </label>
+          <label>
+            <input type="checkbox" value="The Good Money Management Financial Literacy Forum">
+            The Good Money Management Financial Literacy Forum
+          </label>
+          <label>
+            <input type="checkbox" value="The Job Readiness and Employment Soft Skills Forum">
+            The Job Readiness and Employment Soft Skills Forum
+          </label>
+          <label>
+            <input type="checkbox" value="Ruth’s Way’s Remarkable Readiness and Employment Forum">
+            Ruth’s Way’s Remarkable Readiness and Employment Forum
+          </label>
+        </div>
+
+        <!-- SECTION 5: REFERRAL DETAILS -->
+        <h2 class="step-heading">Referral Details</h2>
+        <p class="small-subtext">
+          Please provide some background information on this referral, including the specific reason(s)
+          why you feel that this referral is necessary.
+        </p>
+
+        <div class="form-group">
+          <textarea id="rwiDetails" rows="5"></textarea>
+        </div>
+
+        <div class="form-buttons">
+          <button type="submit" class="btn">Submit RWI Referral</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- FIREBASE SCRIPT -->
+  <script type="module">
+    import { db } from "./firebase.js";
+    import { collection, addDoc } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+
+    const rwiForm = document.getElementById("rwiForm");
+
+    rwiForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const selectedForums = [
+        ...document.querySelectorAll("input[type='checkbox']:checked")
+      ].map(cb => cb.value);
+
+      const data = {
+        dateToday: rwiDate.value,
+
+        org: rwiOrg.value,
+        address: rwiAddress.value,
+        referrerName: rwiReferrerName.value,
+        position: rwiPosition.value,
+        phone: rwiPhone.value,
+        email: rwiEmail.value,
+
+        childName: rwiChildName.value,
+        school: rwiSchool.value,
+        grade: rwiGrade.value,
+        dob: rwiDob.value,
+        age: rwiAge.value,
+
+        forums: selectedForums,
+        details: rwiDetails.value,
+
+        createdAt: new Date(),
+      };
+
+      await addDoc(collection(db, "rwi_referrals"), data);
+
+      alert("RWI Referral submitted successfully!");
+      rwiForm.reset();
+      window.location.href = "index.html";
+    });
+  </script>
+
+</body>
+
+</html>

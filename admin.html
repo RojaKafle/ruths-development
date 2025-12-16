@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iServe Admin Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    body {
+      background: #f5f1fc;
+      font-family: Arial, sans-serif;
+    }
+
+    .admin-container {
+      max-width: 1000px;
+      margin: 40px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #4d2c7f;
+      font-size: 28px;
+    }
+
+    .tab-buttons {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+      gap: 20px;
+    }
+
+    .tab-buttons button {
+      background: #d6c4ef;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      color: #4d2c7f;
+    }
+
+    .tab-buttons button.active {
+      background: #4d2c7f;
+      color: white;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    .data-table th, .data-table td {
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+      font-size: 14px;
+    }
+
+    .data-table th {
+      background: #e7d9f8;
+      color: #4d2c7f;
+    }
+
+    .empty-message {
+      text-align: center;
+      margin: 50px 0;
+      color: #777;
+    }
+
+    /* VIEW FULL MODAL */
+    .modal {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.4);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    .modal-content {
+      background: white;
+      width: 90%;
+      max-width: 700px;
+      max-height: 90%;
+      overflow-y: auto;
+      border-radius: 10px;
+      padding: 25px;
+    }
+
+    .accordion {
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    .accordion-header {
+      background: #e7d9f8;
+      padding: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      color: #4d2c7f;
+    }
+
+    .accordion-content {
+      display: none;
+      padding: 10px;
+      background: #faf6ff;
+    }
+
+    /* NOTES MODAL */
+    #notesModal .modal-content {
+      width: 400px;
+    }
+
+    textarea {
+      width: 100%;
+      border-radius: 8px;
+      padding: 10px;
+      border: 1px solid #ccc;
+    }
+
+    .modal-buttons {
+      margin-top: 15px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 8px 14px;
+      background: #4d2c7f;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn.cancel {
+      background: #999;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="logo">
+      <img src="https://ruthswayconsulting.com/wp-content/uploads/2020/04/Ruths-Way_Primary-Logo.png" alt="Ruth's Way">
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" id="logoutBtn">Logout</a></li>
+    </ul>
+  </nav>
+
+  <div class="admin-container">
+    <h1>Admin Dashboard</h1>
+
+    <div class="tab-buttons">
+      <button id="btnRWC" class="active">RWC Submissions</button>
+      <button id="btnRWI">RWI Referrals</button>
+    </div>
+
+    <div id="rwcContainer"></div>
+    <div id="rwiContainer" style="display:none;"></div>
+  </div>
+
+  <!-- VIEW FULL MODAL -->
+  <div class="modal" id="fullModal">
+    <div class="modal-content">
+      <h2 id="modalTitle"></h2>
+      <div id="accordionContainer"></div>
+
+      <button class="btn cancel" id="closeFullModal" style="margin-top:20px;">Close</button>
+    </div>
+  </div>
+
+  <!-- NOTES MODAL -->
+  <div class="modal" id="notesModal">
+    <div class="modal-content">
+      <h3>Edit Notes</h3>
+      <textarea id="notesText"></textarea>
+      <div class="modal-buttons">
+        <button class="btn cancel" id="closeNotesModal">Cancel</button>
+        <button class="btn" id="saveNotesBtn">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
